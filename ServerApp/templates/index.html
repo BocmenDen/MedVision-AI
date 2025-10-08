@@ -200,15 +200,12 @@
                         setProcessedFiles(current);
                         setTotalFiles(totalFiles);
                     });
-                    if(!Array.isArray(serverResults)) throw new Error("Некорректный ответ от сервера: " + serverResults);
                     series.forEach(s => {
-                        const result = serverResults.find(r => r.name === s.name);
-                        if(result.model1){
-                            s.model1 = result.model1;
-                            s.duration = result.duration
+                        const result = serverResults[s.name];
+                        if(result){
+                            s.AIModel = result;
                         }
-                        if(result.error) s.error = result.error
-                        console.log(s.model1)
+                        console.log(JSON.stringify(s.AIModel, null, 2));
                     });
                     setSeriesList(prev => [...prev, ...series]);
 
@@ -293,13 +290,7 @@
                         key: seriesKey,
                         files: series.map(item => item.content),
                         name: seriesKey,
-                        duration: 0,
-                        error: '',
-                        model1: {
-                            "classIndex": -1,
-                            "prob": 0,
-                            "index_to_russian": ''
-                        }
+                        AIModel: {}
                     };
                 });
             };

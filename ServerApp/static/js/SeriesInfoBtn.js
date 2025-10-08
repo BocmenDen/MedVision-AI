@@ -58,15 +58,15 @@ const SeriesInfoBtn = ({ seriesList = [], disabled = false }) => {
 
             for (let i = 0; i < seriesList.length; i++) {
                 const s = seriesList[i];
-                const ai = s.model1 || {};
+                const ai = s.AIModel.FirstModelAI || {};
                 const seriesSummary = {
                     'series_uid': s.name || 'Неизвестно',
-                    'probability_of_pathology': ai.prob ? `${(ai.prob * 100).toFixed(2)}%` : 'Н/Д',
-                    'pathology_class': ai.classIndex ?? 'Н/Д',
-                    'processing_status': s.error === '' ? 'Success' : 'Failure',
-                    'time_of_processing': s.duration,
+                    'probability_of_pathology': ai.Prob ? `${(ai.Prob * 100).toFixed(2)}%` : 'Н/Д',
+                    'pathology_class': ai.ClassIndex ?? 'Н/Д',
+                    'processing_status': s.Error === '' ? 'Success' : 'Failure',
+                    'time_of_processing': ai.Duration,
                     'Количество файлов': s.files?.length || 0,
-                    'Наименование признака': ai.index_to_russian ?? 'Н/Д',
+                    'Наименование признака': ai.RussianClassDescription ?? 'Н/Д',
                     'Дата экспорта': new Date().toLocaleString('ru-RU')
                 };
 

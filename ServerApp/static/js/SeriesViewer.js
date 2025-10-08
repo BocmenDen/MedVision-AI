@@ -1,7 +1,7 @@
 const { useState, useRef, useEffect, useCallback } = React;
 
 
-const SeriesViewer = ({ files, seriesName, model1, compact = false }) => {
+const SeriesViewer = ({ files, seriesName, AIModel, compact = false }) => {
     const canvasRef = useRef(null);
     const [currentSlice, setCurrentSlice] = useState(0);
     const [windowCenter, setWindowCenter] = useState(400);
@@ -179,7 +179,11 @@ const SeriesViewer = ({ files, seriesName, model1, compact = false }) => {
                 {isInverted ? 'Нормальный режим' : 'Инверсия'}
             </button>
             <div className="info-ai">
-                {model1.error}{model1.index_to_russian} с вероятностью {model1.prob * 100}%
+                {(AIModel?.Error ?? '')}
+                {(AIModel?.FirstModelAI?.RussianClassDescription ?? '')}
+                {AIModel?.FirstModelAI?.Prob != null
+                    ? ` с вероятностью ${(AIModel.FirstModelAI.Prob * 100).toFixed(2)}%`
+                    : ''}
             </div>
             <div style={{ padding: '10px', background: '#f8f8f8', fontSize: '12px' }}>
                 <p>• Колесо мыши - навигация по срезам</p>

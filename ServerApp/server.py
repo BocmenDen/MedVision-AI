@@ -10,7 +10,7 @@ MAX_PARALLEL = 10
 UPLOAD_FOLDER = "uploads"
 TEMP_FOLDER = "temp"
 PATCH_MODEL_1 = './model1.pth'
-IS_POST = False
+IS_POST = True
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'secret!'

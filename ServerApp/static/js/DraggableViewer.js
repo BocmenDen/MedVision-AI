@@ -120,7 +120,7 @@ const DraggableViewer = ({ viewer, onClose, onPositionUpdate, onFocus }) => {
                 <SeriesViewer
                     files={viewer.series.files}
                     seriesName={viewer.series.name}
-                    model1={viewer.series.model1}
+                    AIModel={viewer.series.AIModel}
                     compact={true}
                 />
             </div>
