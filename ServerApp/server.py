@@ -61,26 +61,24 @@ def process_zip(filename):
     with zipfile.ZipFile(zip_path, 'r') as zip_ref:
         zip_ref.extractall(temp_dir)
     series_list = find_series(temp_dir)
-    results = []
+    results = {}
     for series_name, series_path in series_list:
         start = time.time()
         try:
             (classIndex, prob, index_to_russian) = process_series(series_path)
             end = time.time()
-            results.append({
-                "name": series_name,
-                "duration": float(end - start),
-                "model1":{
-                    "classIndex": int(classIndex),
-                    "prob": float(prob),
-                    "index_to_russian": index_to_russian
+            results[series_name] = {
+                    "FirstModelAI": {
+                            "ClassIndex": int(classIndex),
+                            "Prob": float(prob),
+                            "RussianClassDescription": index_to_russian,
+                            "Duration": float(end - start)
+                    }
                 }
-            })
         except Exception as e:
-            results.append({
-                "name": series_name,
-                "error": str(e)
-            })
+            results[series_name] = {
+                    "Error": str(e)
+                }
             pass
     try:
         clear_folder(temp_dir)
@@ -171,4 +169,4 @@ def upload_file():
 if __name__ == "__main__":
     clear_folder(UPLOAD_FOLDER);
     clear_folder(TEMP_FOLDER);
-    socketio.run(app, host="0.0.0.0", port=5000, debug=False, use_reloader=False)
+    socketio.run(app, host="0.0.0.0", port=5001, debug=False, use_reloader=False)
