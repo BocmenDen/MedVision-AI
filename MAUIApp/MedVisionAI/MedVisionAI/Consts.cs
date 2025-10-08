@@ -4,7 +4,7 @@
     {
         public readonly static Dictionary<string, string> Servers = new()
         {
-            { "Тестовый", "http://192.168.0.231:5000/upload" }
+            { "Тестовый", "http://med-vision-ai-debug.ru.tuna.am/upload" }
         };
 
         public static readonly FilePickerFileType Zip = new FilePickerFileType(

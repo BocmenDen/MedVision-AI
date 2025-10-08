@@ -214,8 +214,8 @@ namespace MedVisionAI
             }
 
             CurrentImageIndex = Math.Clamp(CurrentImageIndex, 0, SelectedSeries.Images.Count - 1);
-            var file = SelectedSeries.Images[CurrentImageIndex];
-            OriginalBitmap = SKBitmap.Decode(file);
+            var patch = SelectedSeries.GetPatchImage(Consts.PathStorageFolder, SelectedSeries.Images[CurrentImageIndex]);
+            OriginalBitmap = SKBitmap.Decode(patch);
             ImageCanvas.InvalidateSurface();
 
             string text = $"Серия: {SelectedSeries.Name}, изображение {CurrentImageIndex + 1}\n";

@@ -45,14 +45,16 @@ namespace MedVisionAI.Utils
                 var series = new Series
                 {
                     Name = seriesFolder.Name,
-                    Path = seriesFolder.Path,
-                    Images = [.. Directory.GetFiles(seriesFolder.Path, "*.png").OrderBy(f => f)],
+                    Path = ReplacePatch(Path, seriesFolder.Path),
+                    Images = [.. Directory.GetFiles(seriesFolder.Path, "*.png").Select(x => ReplacePatch(seriesFolder.Path, x)).OrderBy(f => f)],
                     AIResult = seriesData.FirstOrDefault(x => x.Key == seriesFolder.Name).Value
                 };
                 string jsonPath = System.IO.Path.Combine(seriesFolder.Path, JSON_FILE);
                 File.WriteAllText(jsonPath, JsonSerializer.Serialize(series));
                 return series;
             })];
+
+        private static string ReplacePatch(string basePatch, string patchReplace) => patchReplace.Replace(basePatch, "").Replace("\\", "").Replace("/", "");
 
         public void RemoveSeries(Series item)
         {
