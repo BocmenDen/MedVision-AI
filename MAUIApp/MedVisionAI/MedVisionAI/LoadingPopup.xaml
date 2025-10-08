@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui"
+    x:Class="MedVisionAI.LoadingPopup"
+    CanBeDismissedByTappingOutsideOfPopup="False"
+    BackgroundColor="{AppThemeBinding Light=#FFFFFFFF, Dark=#80000000}">
+
+    <StackLayout VerticalOptions="Center"
+             HorizontalOptions="Center"
+             Spacing="15"
+             Padding="20">
+
+        <ActivityIndicator IsRunning="True"
+                       WidthRequest="50"
+                       HeightRequest="50"
+                       Color="{AppThemeBinding Light=#0078D7, Dark=#00ADEF}"/>
+
+        <Label x:Name="MessageLabel"
+           Text="Загрузка..."
+           FontSize="16"
+           HorizontalTextAlignment="Center"
+           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+    </StackLayout>
+
+</toolkit:Popup>
