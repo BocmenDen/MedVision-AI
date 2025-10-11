@@ -1,0 +1,47 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedVisionAI", "MedVisionAI.csproj", "{EE77286C-040C-8EB2-5748-ECA7E1AAC9D6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedVisionAI.Android", "..\MedVisionAI.Android\MedVisionAI.Android.csproj", "{B3EF4011-73A9-E500-2589-444C7B2DBEBA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedVisionAI.Desktop", "..\MedVisionAI.Desktop\MedVisionAI.Desktop.csproj", "{2DF42583-E6F9-6372-CCE5-BFE43C0D833C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedVisionAI.iOS", "..\MedVisionAI.iOS\MedVisionAI.iOS.csproj", "{E3358251-9DAA-D4DC-5E33-FA076054BC94}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EE77286C-040C-8EB2-5748-ECA7E1AAC9D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE77286C-040C-8EB2-5748-ECA7E1AAC9D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE77286C-040C-8EB2-5748-ECA7E1AAC9D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE77286C-040C-8EB2-5748-ECA7E1AAC9D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B3EF4011-73A9-E500-2589-444C7B2DBEBA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B3EF4011-73A9-E500-2589-444C7B2DBEBA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B3EF4011-73A9-E500-2589-444C7B2DBEBA}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{B3EF4011-73A9-E500-2589-444C7B2DBEBA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B3EF4011-73A9-E500-2589-444C7B2DBEBA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B3EF4011-73A9-E500-2589-444C7B2DBEBA}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{2DF42583-E6F9-6372-CCE5-BFE43C0D833C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2DF42583-E6F9-6372-CCE5-BFE43C0D833C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2DF42583-E6F9-6372-CCE5-BFE43C0D833C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2DF42583-E6F9-6372-CCE5-BFE43C0D833C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E3358251-9DAA-D4DC-5E33-FA076054BC94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3358251-9DAA-D4DC-5E33-FA076054BC94}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3358251-9DAA-D4DC-5E33-FA076054BC94}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{E3358251-9DAA-D4DC-5E33-FA076054BC94}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E3358251-9DAA-D4DC-5E33-FA076054BC94}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E3358251-9DAA-D4DC-5E33-FA076054BC94}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D9AD8468-027E-4526-B7DD-2C2B6A9587A3}
+	EndGlobalSection
+EndGlobal

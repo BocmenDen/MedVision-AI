@@ -1,0 +1,297 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MedVisionAI.App"
+			 xmlns:controls="clr-namespace:MedVisionAI.Controls;assembly=MedVisionAI"
+			 xmlns:themes="clr-namespace:Material.Styles.Themes;assembly=Material.Styles"
+             RequestedThemeVariant="Default">
+	<Application.Resources>
+		<ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+			<Setter Property="MinWidth" Value="{DynamicResource ScrollBarSize}" />
+			<Setter Property="MinHeight" Value="{DynamicResource ScrollBarSize}" />
+			<Setter Property="Background" Value="{DynamicResource ScrollBarBackground}" />
+			<Setter Property="Foreground" Value="{DynamicResource ScrollBarForeground}" />
+			<Setter Property="BorderBrush" Value="{DynamicResource ScrollBarBorderBrush}" />
+
+			<Style Selector="^:vertical">
+				<Setter Property="Template">
+					<ControlTemplate>
+						<Grid x:Name="Root">
+							<Border x:Name="VerticalRoot"
+									Background="{TemplateBinding Background}"
+									BorderBrush="{TemplateBinding BorderBrush}">
+								<Grid RowDefinitions="Auto,*,Auto">
+									<Rectangle x:Name="TrackRect"
+											   Fill="{DynamicResource ScrollBarTrackFill}"
+											   Stroke="{DynamicResource ScrollBarTrackStroke}"
+											   StrokeThickness="{DynamicResource ScrollBarTrackBorderThemeThickness}"
+											   Opacity="0"
+											   Grid.RowSpan="3">
+										<Rectangle.Transitions>
+											<Transitions>
+												<DoubleTransition Property="Opacity" Duration="0:0:0.1" />
+											</Transitions>
+										</Rectangle.Transitions>
+									</Rectangle>
+
+									<RepeatButton Name="PART_LineUpButton"
+												  HorizontalAlignment="Center"
+												  Theme="{StaticResource FluentScrollBarLineButton}"
+												  Grid.Row="0"
+												  Focusable="False"
+												  MinWidth="{DynamicResource ScrollBarSize}"
+												  Height="{DynamicResource ScrollBarSize}">
+										<PathIcon Data="M 19.091797 14.970703 L 10 5.888672 L 0.908203 14.970703 L 0.029297 14.091797 L 10 4.111328 L 19.970703 14.091797 Z"
+												  Width="{DynamicResource ScrollBarButtonArrowIconFontSize}"
+												  Height="{DynamicResource ScrollBarButtonArrowIconFontSize}"/>
+									</RepeatButton>
+
+									<Track Grid.Row="1"
+										   Minimum="{TemplateBinding Minimum}"
+										   Maximum="{TemplateBinding Maximum}"
+										   Value="{TemplateBinding Value, Mode=TwoWay}"
+										   DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+										   ViewportSize="{TemplateBinding ViewportSize}"
+										   Orientation="{TemplateBinding Orientation}"
+										   IsDirectionReversed="True">
+										<Track.DecreaseButton>
+											<RepeatButton Name="PART_PageUpButton"
+														  Classes="largeIncrease"
+														  Theme="{StaticResource FluentScrollBarPageButton}"
+														  Focusable="False" />
+										</Track.DecreaseButton>
+										<Track.IncreaseButton>
+											<RepeatButton Name="PART_PageDownButton"
+														  Classes="largeIncrease"
+														  Theme="{StaticResource FluentScrollBarPageButton}"
+														  Focusable="False" />
+										</Track.IncreaseButton>
+										<Thumb Theme="{StaticResource FluentScrollBarThumb}"
+											   Width="{DynamicResource ScrollBarSize}"
+											   MinHeight="{DynamicResource ScrollBarSize}"
+											   RenderTransform="{DynamicResource VerticalSmallScrollThumbScaleTransform}"
+											   RenderTransformOrigin="100%,50%" />
+									</Track>
+
+									<RepeatButton Name="PART_LineDownButton"
+												  HorizontalAlignment="Center"
+												  Theme="{StaticResource FluentScrollBarLineButton}"
+												  Grid.Row="2"
+												  Focusable="False"
+												  MinWidth="{DynamicResource ScrollBarSize}"
+												  Height="{DynamicResource ScrollBarSize}">
+										<PathIcon Data="M 18.935547 4.560547 L 19.814453 5.439453 L 10 15.253906 L 0.185547 5.439453 L 1.064453 4.560547 L 10 13.496094 Z"
+												  Width="{DynamicResource ScrollBarButtonArrowIconFontSize}"
+												  Height="{DynamicResource ScrollBarButtonArrowIconFontSize}"/>
+									</RepeatButton>
+								</Grid>
+							</Border>
+						</Grid>
+					</ControlTemplate>
+				</Setter>
+			</Style>
+
+			<Style Selector="^:horizontal">
+				<Setter Property="Template">
+					<ControlTemplate>
+						<Grid x:Name="Root">
+							<Border x:Name="HorizontalRoot"
+									Background="{TemplateBinding Background}"
+									BorderBrush="{TemplateBinding BorderBrush}">
+								<Grid ColumnDefinitions="Auto,*,Auto">
+									<Rectangle x:Name="TrackRect"
+											   Fill="{DynamicResource ScrollBarTrackFill}"
+											   Stroke="{DynamicResource ScrollBarTrackStroke}"
+											   StrokeThickness="{DynamicResource ScrollBarTrackBorderThemeThickness}"
+											   Opacity="0"
+											   Grid.ColumnSpan="3">
+										<Rectangle.Transitions>
+											<Transitions>
+												<DoubleTransition Property="Opacity" Duration="0:0:0.1" />
+											</Transitions>
+										</Rectangle.Transitions>
+									</Rectangle>
+
+									<RepeatButton Name="PART_LineUpButton"
+												  Theme="{StaticResource FluentScrollBarLineButton}"
+												  VerticalAlignment="Center"
+												  Grid.Column="0"
+												  Focusable="False"
+												  MinHeight="{DynamicResource ScrollBarSize}"
+												  Width="{DynamicResource ScrollBarSize}">
+										<PathIcon Data="M 14.091797 19.970703 L 4.111328 10 L 14.091797 0.029297 L 14.970703 0.908203 L 5.888672 10 L 14.970703 19.091797 Z"
+												  Width="{DynamicResource ScrollBarButtonArrowIconFontSize}"
+												  Height="{DynamicResource ScrollBarButtonArrowIconFontSize}"/>
+									</RepeatButton>
+
+									<Track Grid.Column="1"
+										   Minimum="{TemplateBinding Minimum}"
+										   Maximum="{TemplateBinding Maximum}"
+										   Value="{TemplateBinding Value, Mode=TwoWay}"
+										   DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+										   ViewportSize="{TemplateBinding ViewportSize}"
+										   Orientation="{TemplateBinding Orientation}">
+										<Track.DecreaseButton>
+											<RepeatButton Name="PART_PageUpButton"
+														  Classes="largeIncrease"
+														  Theme="{StaticResource FluentScrollBarPageButton}"
+														  Focusable="False" />
+										</Track.DecreaseButton>
+										<Track.IncreaseButton>
+											<RepeatButton Name="PART_PageDownButton"
+														  Classes="largeIncrease"
+														  Theme="{StaticResource FluentScrollBarPageButton}"
+														  Focusable="False" />
+										</Track.IncreaseButton>
+										<Thumb Theme="{StaticResource FluentScrollBarThumb}"
+											   Height="{DynamicResource ScrollBarSize}"
+											   MinWidth="{DynamicResource ScrollBarSize}"
+											   RenderTransform="{DynamicResource HorizontalSmallScrollThumbScaleTransform}"
+											   RenderTransformOrigin="50%,100%" />
+									</Track>
+
+									<RepeatButton Name="PART_LineDownButton"
+												  Theme="{StaticResource FluentScrollBarLineButton}"
+												  VerticalAlignment="Center"
+												  Grid.Column="2"
+												  Focusable="False"
+												  MinHeight="{DynamicResource ScrollBarSize}"
+												  Width="{DynamicResource ScrollBarSize}">
+										<PathIcon Data="M 5.029297 19.091797 L 14.111328 10 L 5.029297 0.908203 L 5.908203 0.029297 L 15.888672 10 L 5.908203 19.970703 Z"
+												  Width="{DynamicResource ScrollBarButtonArrowIconFontSize}"
+												  Height="{DynamicResource ScrollBarButtonArrowIconFontSize}"/>
+									</RepeatButton>
+								</Grid>
+							</Border>
+						</Grid>
+					</ControlTemplate>
+				</Setter>
+			</Style>
+
+			<Style Selector="^[IsExpanded=true]">
+				<Style Selector="^ /template/ Grid#Root">
+					<Setter Property="Background" Value="{DynamicResource ScrollBarBackgroundPointerOver}" />
+				</Style>
+				<Style Selector="^ /template/ Rectangle#TrackRect">
+					<Setter Property="Fill" Value="{DynamicResource ScrollBarTrackFillPointerOver}" />
+					<Setter Property="Stroke" Value="{DynamicResource ScrollBarTrackStrokePointerOver}" />
+				</Style>
+				<Style Selector="^ /template/ Thumb">
+					<Setter Property="Background" Value="{DynamicResource ScrollBarThumbBackgroundColor}" />
+				</Style>
+				<Style Selector="^ /template/ RepeatButton">
+				</Style>
+			</Style>
+		</ControlTheme>
+	</Application.Resources>
+    <Application.Styles>
+        <FluentTheme />
+		<Style Selector="TextBlock">
+			<Setter Property="FontFamily" Value="Segoe UI"/>
+		</Style>
+		<Style Selector="Button">
+			<Setter Property="CornerRadius" Value="30"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="VerticalContentAlignment" Value="Center"/>
+			<Setter Property="Padding" Value="10"/>
+		</Style>
+		<Style Selector="Border">
+			<Setter Property="CornerRadius" Value="10"/>
+		</Style>
+		<Style Selector="Expander">
+			<Setter Property="Padding" Value="5"/>
+			<Setter Property="CornerRadius" Value="10"/>
+		</Style>
+		<Style Selector="StackPanel">
+			<Setter Property="Spacing" Value="10"/>
+		</Style>
+		<Style Selector="ComboBox">
+			<Setter Property="CornerRadius" Value="10"/>
+		</Style>
+		<Style Selector="ComboBoxItem">
+			<Setter Property="CornerRadius" Value="10"/>
+		</Style>
+		<Style Selector="ListBox">
+			<Setter Property="SelectionMode" Value="Single"/>
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border Name="border"
+							ClipToBounds="True"
+							Background="{TemplateBinding Background}"
+							BorderBrush="{TemplateBinding BorderBrush}"
+							BorderThickness="{TemplateBinding BorderThickness}"
+							CornerRadius="10">
+						<ItemsPresenter Name="PART_ItemsPresenter"
+										ItemsPanel="{TemplateBinding ItemsPanel}"
+										Margin="{TemplateBinding Padding}"/>
+					</Border>
+				</ControlTemplate>
+			</Setter>
+		</Style>
+		<Style Selector="controls|AdaptiveSplitView">
+			<Setter Property="Template">
+				<ControlTemplate TargetType="controls:AdaptiveSplitView">
+					<SplitView x:Name="PART_SplitView"
+							   CompactPaneLength="0"
+							   OpenPaneLength="{TemplateBinding RealSizePane}">
+						<SplitView.Pane>
+							<Grid Margin="0"
+								  RowSpacing="0">
+								<Grid.RowDefinitions>
+									<RowDefinition Height="Auto"/>
+									<RowDefinition Height="*"/>
+								</Grid.RowDefinitions>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="Auto"/>
+								</Grid.ColumnDefinitions>
+								<ContentPresenter Content="{TemplateBinding HeadContent}"
+												  VerticalAlignment="Stretch"
+												  HorizontalAlignment="Stretch"
+												  Grid.Row="0"
+												  Grid.Column="0"
+												  Margin="0"
+												  Padding="0"/>
+								<Button x:Name="PART_Button_Close"
+										CornerRadius="100"
+										Width="40"
+										Height="40"
+										Padding="0"
+										Margin="0"
+										Grid.Row="0"
+										Grid.Column="1"
+										VerticalAlignment="Center">
+									<TextBlock HorizontalAlignment="Center"
+											   VerticalAlignment="Center"
+											   Text="×"
+											   Margin="0"
+											   Padding="0"/>
+								</Button>
+								<ContentPresenter Content="{TemplateBinding Pane}"
+												  Grid.Row="1"
+												  Grid.Column="0"
+												  Grid.ColumnSpan="2"
+												  Margin="0"
+												  Padding="0"/>
+							</Grid>
+						</SplitView.Pane>
+						<SplitView.Content>
+							<Grid>
+								<ContentPresenter Content="{TemplateBinding Content}"/>
+								<Button x:Name="PART_Button_Open"
+										Content="☰"
+										Width="40"
+										Height="40"
+										HorizontalAlignment="Left"
+										VerticalAlignment="Top"
+										CornerRadius="50"
+										Margin="10">
+									<TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="☰"/>
+								</Button>
+							</Grid>
+						</SplitView.Content>
+					</SplitView>
+				</ControlTemplate>
+			</Setter>
+		</Style>
+    </Application.Styles>
+</Application>

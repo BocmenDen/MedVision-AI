@@ -1,0 +1,169 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:skia="clr-namespace:SkiaSharp.Views.Avalonia;assembly=SkiaSharp.Views.Avalonia"
+             xmlns:controls="clr-namespace:MedVisionAI.Controls;assembly=MedVisionAI"
+             xmlns:converters="using:MedVisionAI.Converters"
+             x:Class="MedVisionAI.Views.MainView">
+
+	<UserControl.Resources>
+		<converters:StateToEmojiConverter x:Key="StateToEmojiConverter"/>
+		<converters:PlatformToVisibilityConverter x:Key="PlatformToVisibilityConverter"/>
+	</UserControl.Resources>
+
+	<controls:AdaptiveSplitView Name="MainSplitView"
+								SizePane="400">
+		<controls:AdaptiveSplitView.HeadContent>
+			<TextBlock Text="MedVision AI"
+					   HorizontalAlignment="Center"
+					   VerticalAlignment="Center"
+					   FontSize="20"
+					   Margin="0,10,0,0"
+					   Padding="0"/>
+		</controls:AdaptiveSplitView.HeadContent>
+		<controls:AdaptiveSplitView.Pane>
+			<Grid RowSpacing="5"
+				  Margin="5,0,5,0">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="*"/>
+				</Grid.RowDefinitions>
+				<Button Content="Файлы"
+						HorizontalAlignment="Stretch"
+						Grid.Row="0"
+						IsVisible="{Binding ., Converter={StaticResource PlatformToVisibilityConverter}, ConverterParameter=Windows}"
+						Click="OnOpenStorageClicked"/>
+				<Button Content="Экспорт"
+						HorizontalAlignment="Stretch"
+						Grid.Row="1"
+						Click="OnExportClicked"/>
+				<Border Background="#44444444"
+						Padding="10"
+						Grid.Row="2">
+					<StackPanel>
+						<TextBlock Text="Выберите сервер:"/>
+						<ComboBox x:Name="ServerPicker" HorizontalAlignment="Stretch"/>
+						<Button Content="Загрузить ZIP" HorizontalAlignment="Stretch" Click="OnSelectZipClicked"/>
+					</StackPanel>
+				</Border>
+				<ScrollViewer Grid.Row="3"
+							  VerticalSnapPointsAlignment="Near">
+					<ItemsControl x:Name="SeriesItemsControl"
+								  ItemsSource="{Binding SeriesGroups}"
+								  Margin="10,0,10,0">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Expander Header="{Binding Date}"
+										  IsExpanded="True"
+										  HorizontalAlignment="Stretch">
+									<ListBox ItemsSource="{Binding}"
+											 SelectedItem="{Binding DataContext.SelectedSeries, RelativeSource={RelativeSource AncestorType=UserControl}}"
+											 SelectionMode="Single"
+											 BorderThickness="0"
+											 Background="Transparent"
+											 SelectionChanged="ListBox_SelectionChanged">
+
+										<ListBox.ItemTemplate>
+											<DataTemplate>
+												<Grid ColumnDefinitions="*,Auto">
+													<StackPanel>
+														<StackPanel Orientation="Horizontal" Spacing="5">
+															<TextBlock Text="{Binding State, Converter={StaticResource StateToEmojiConverter}}" FontSize="16"/>
+															<TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+														</StackPanel>
+														<TextBlock Text="{Binding Created, StringFormat=HH:mm:ss}" FontSize="12"/>
+													</StackPanel>
+
+													<Button Content="Удалить"
+															Grid.Column="1"
+															CommandParameter="{Binding}"
+															Click="OnDeleteItemClicked"/>
+												</Grid>
+											</DataTemplate>
+										</ListBox.ItemTemplate>
+
+										<ListBox.Styles>
+											<Style Selector="ListBoxItem:pointerover">
+												<Setter Property="Background" Value="#203040"/>
+											</Style>
+											<Style Selector="ListBoxItem:selected">
+												<Setter Property="Background" Value="#405060"/>
+											</Style>
+										</ListBox.Styles>
+									</ListBox>
+								</Expander>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+
+				</ScrollViewer>
+			</Grid>
+		</controls:AdaptiveSplitView.Pane>
+		<Grid Margin="20">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="*"/>
+				<RowDefinition Height="Auto"/>
+			</Grid.RowDefinitions>
+
+			<StackPanel HorizontalAlignment="Right"
+						VerticalAlignment="Top"
+						Spacing="5"
+					    ZIndex="100">
+				<Border Name="BorderError"
+						Background="#80FF0000"
+						IsVisible="False"
+						Padding="10">
+					<TextBlock Name="TextError"
+							   Foreground="White"
+							   HorizontalAlignment="Center"/>
+				</Border>
+				<Border Name="LoadingStatus"
+						Background="#44444444"
+						Padding="10"
+						Margin="10"
+						IsVisible="False">
+					<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="5">
+						<ProgressBar IsIndeterminate="True" MinWidth="200" Height="20"/>
+						<TextBlock Name="LoadingStatusText" Foreground="White" HorizontalAlignment="Center"/>
+					</StackPanel>
+				</Border>
+			</StackPanel>
+
+
+			<Border Grid.Row="0"
+					Padding="0"
+					HorizontalAlignment="Stretch"
+					x:Name="BorderConteinerImage">
+				<Border Margin="0"
+						Padding="0"
+						ClipToBounds="True"
+						CornerRadius="30"
+						HorizontalAlignment="Center"
+						VerticalAlignment="Center">
+					<SKCanvasControl x:Name="ImageCanvas"
+									 Draw="OnCanvasPaint"
+									 Margin="0"
+									 MinWidth="30"
+									 MinHeight="30"
+									 ClipToBounds="True">
+					</SKCanvasControl>
+				</Border>
+			</Border>
+
+			<StackPanel Grid.Row="1"
+						Spacing="10"
+						Margin="10">
+				<Slider x:Name="ImageSlider" Minimum="0" Maximum="1" ValueChanged="OnImageSlider"/>
+				<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+					<TextBlock Text="Контраст" VerticalAlignment="Center"/>
+					<Slider x:Name="ContrastSlider" Minimum="0" Maximum="1" Value="1" ValueChanged="OnContrastSlider" Grid.Column="1"/>
+				</Grid>
+				<Button Content="Инверсия"
+						Click="OnInvertClicked"
+						HorizontalAlignment="Stretch"/>
+				<TextBlock x:Name="AnalysisText" Text="Анализ ИИ" TextWrapping="Wrap"/>
+			</StackPanel>
+		</Grid>
+	</controls:AdaptiveSplitView>
+</UserControl>
